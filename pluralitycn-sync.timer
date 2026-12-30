@@ -1,0 +1,11 @@
+[Unit]
+Description=Twice-daily refresh of the pluralitycn wiki archive
+
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=12h
+AccuracySec=1min
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

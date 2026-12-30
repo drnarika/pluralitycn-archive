@@ -1,0 +1,14 @@
+[Unit]
+Description=Refresh the wiki.pluralitycn.com offline archive (ZIM, source dump, Pages mirror)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash /srv/pluralitycn-archive/bin/sync.sh
+WorkingDirectory=/srv/pluralitycn-archive
+# systemd does not read login profiles, so name the interpreter location explicitly:
+# the venv carries libzim, which Debian's python3 does not have.
+Environment=PATH=/srv/pluralitycn-archive/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+TimeoutStartSec=3h
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
